@@ -96,6 +96,7 @@ export const ContactSection: React.FC = () => {
                   type="text" 
                   id="name"
                   name="name"
+                  placeholder="John Doe"
                   required
                   style={{
                     width: '100%',
@@ -119,6 +120,7 @@ export const ContactSection: React.FC = () => {
                   type="email" 
                   id="email"
                   name="email"
+                  placeholder="john@example.com"
                   required
                   style={{
                     width: '100%',
@@ -141,6 +143,7 @@ export const ContactSection: React.FC = () => {
                 <textarea 
                   id="message"
                   name="message"
+                  placeholder="I'd like to discuss an opportunity..."
                   required
                   rows={4}
                   style={{
