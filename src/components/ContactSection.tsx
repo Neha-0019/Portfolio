@@ -80,11 +80,14 @@ export const ContactSection: React.FC = () => {
             </h3>
             
             <form 
-              action={`mailto:${personalInfo.contact.email}`} 
+              action={`https://formsubmit.co/${personalInfo.contact.email}`} 
               method="POST" 
-              encType="text/plain"
               style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
             >
+              {/* FormSubmit Configuration (Optional but recommended) */}
+              <input type="hidden" name="_subject" value="New message from your Portfolio!" />
+              <input type="hidden" name="_captcha" value="false" />
+              
               <div>
                 <label htmlFor="name" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>Your Name</label>
                 <input 
