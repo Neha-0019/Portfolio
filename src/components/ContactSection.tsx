@@ -1,90 +1,92 @@
 import React, { useState } from 'react';
+import { Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
-import { Mail, MapPin, Send, Copy, CheckCircle2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, LeetcodeIcon } from './Icons';
 
 export const ContactSection: React.FC = () => {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.contact.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus('submitting');
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      await fetch(`https://formsubmit.co/ajax/${personalInfo.contact.email}`, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      setStatus('success');
+      form.reset();
+      setTimeout(() => setStatus('idle'), 5000);
+    } catch (error) {
+      console.error(error);
+      setStatus('idle');
+    }
   };
 
   return (
-    <section id="contact" className="section">
-      <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3.5rem' }} className="contact-grid">
-          {/* Left Column: Contact Details */}
-          <div>
-            <div className="section-label">Get in Touch</div>
-            <h2 className="section-heading">
-              Let's Build Something Together
-            </h2>
-            <p className="section-description" style={{ marginBottom: '2.5rem' }}>
-              I'm currently seeking new opportunities in AI, Data Science, and Full-Stack Engineering. Whether you have a question or just want to connect, my inbox is always open!
+    <section id="contact" style={{ padding: '8rem 0', position: 'relative' }}>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+        
+        <div style={{ marginBottom: '4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+            <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#7C3AED' }} />
+            <span style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.1em', color: '#7C3AED', textTransform: 'uppercase' }}>
+              Let's Connect
+            </span>
+          </div>
+          <h2 style={{ fontSize: '3rem', fontWeight: 800, color: '#F8FAFC', letterSpacing: '-0.02em', margin: 0, fontFamily: 'var(--font-heading)' }}>
+            Get In Touch
+          </h2>
+        </div>
+
+        <div className="contact-grid">
+          {/* Left Column: Contact Info */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            <p style={{ fontSize: '1.125rem', color: '#94A3B8', lineHeight: 1.7, maxWidth: '400px' }}>
+              I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginBottom: '2.5rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.25rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '0.75rem', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(16, 185, 129, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10B981' }}>
-                  <Mail size={18} />
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginBottom: '0.1rem' }}>Email Address</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#F8FAFC' }}>
-                    {personalInfo.contact.email}
-                  </div>
-                </div>
-                <button
-                  onClick={copyEmail}
-                  style={{ background: 'transparent', border: 'none', color: copied ? '#10B981' : '#94A3B8', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.825rem', padding: '0.5rem' }}
-                  title="Copy Email"
-                >
-                  {copied ? <CheckCircle2 size={16} /> : <Copy size={16} />}
-                  <span>{copied ? 'Copied' : 'Copy'}</span>
-                </button>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.25rem', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '0.75rem', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(245, 158, 11, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#F59E0B' }}>
-                  <MapPin size={18} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', marginTop: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(124, 58, 237, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7C3AED' }}>
+                  <Mail size={20} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.8rem', color: '#94A3B8', marginBottom: '0.1rem' }}>Location</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#F8FAFC' }}>
-                    {personalInfo.contact.location}
-                  </div>
+                  <div style={{ fontSize: '0.875rem', color: '#94A3B8', marginBottom: '0.25rem' }}>Email</div>
+                  <a href={`mailto:${personalInfo.contact.email}`} style={{ color: '#F8FAFC', fontWeight: 600, textDecoration: 'none' }}>
+                    {personalInfo.contact.email}
+                  </a>
                 </div>
               </div>
-            </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <a href={personalInfo.contact.github} target="_blank" rel="noopener noreferrer" className="btn-icon" style={{ borderRadius: '50%', width: '44px', height: '44px' }}>
-                <GithubIcon size={20} />
-              </a>
-              <a href={personalInfo.contact.linkedin} target="_blank" rel="noopener noreferrer" className="btn-icon" style={{ borderRadius: '50%', width: '44px', height: '44px', color: '#3B82F6' }}>
-                <LinkedinIcon size={20} />
-              </a>
-              <a href={personalInfo.contact.leetcode} target="_blank" rel="noopener noreferrer" className="btn-icon" style={{ borderRadius: '50%', width: '44px', height: '44px', color: '#F59E0B' }}>
-                <LeetcodeIcon size={20} />
-              </a>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(124, 58, 237, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#7C3AED' }}>
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.875rem', color: '#94A3B8', marginBottom: '0.25rem' }}>Location</div>
+                  <div style={{ color: '#F8FAFC', fontWeight: 600 }}>{personalInfo.contact.location}</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Mailto Form */}
-          <div className="glass-card" style={{ padding: '2rem' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#F8FAFC', marginBottom: '1.5rem' }}>
-              Send a Message
+          {/* Right Column: Contact Form */}
+          <div className="glass-card" style={{ padding: '2.5rem' }}>
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#F8FAFC', marginBottom: '2rem' }}>
+              Send me a message
             </h3>
             
             <form 
-              action={`https://formsubmit.co/${personalInfo.contact.email}`} 
-              method="POST" 
+              onSubmit={handleSubmit}
               style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
             >
-              {/* FormSubmit Configuration (Optional but recommended) */}
               <input type="hidden" name="_subject" value="New message from your Portfolio!" />
               <input type="hidden" name="_captcha" value="false" />
               
@@ -92,58 +94,110 @@ export const ContactSection: React.FC = () => {
                 <label htmlFor="name" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>Your Name</label>
                 <input 
                   type="text" 
-                  id="name" 
-                  name="name" 
-                  placeholder="John Doe"
+                  id="name"
+                  name="name"
                   required
-                  style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '0.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#F8FAFC', fontSize: '0.95rem', outline: 'none' }}
+                  style={{
+                    width: '100%',
+                    padding: '0.875rem 1rem',
+                    background: 'rgba(15, 23, 42, 0.6)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '0.5rem',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease'
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = '#7C3AED'}
+                  onBlur={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}
                 />
               </div>
 
               <div>
-                <label htmlFor="subject" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>Subject</label>
+                <label htmlFor="email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>Your Email</label>
                 <input 
-                  type="text" 
-                  id="subject" 
-                  name="subject" 
-                  placeholder="Hello Neha!"
+                  type="email" 
+                  id="email"
+                  name="email"
                   required
-                  style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '0.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#F8FAFC', fontSize: '0.95rem', outline: 'none' }}
+                  style={{
+                    width: '100%',
+                    padding: '0.875rem 1rem',
+                    background: 'rgba(15, 23, 42, 0.6)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '0.5rem',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease'
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = '#7C3AED'}
+                  onBlur={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}
                 />
               </div>
 
               <div>
                 <label htmlFor="message" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#94A3B8', marginBottom: '0.4rem' }}>Message</label>
                 <textarea 
-                  id="message" 
-                  name="message" 
-                  rows={4}
-                  placeholder="I'd like to discuss an opportunity..."
+                  id="message"
+                  name="message"
                   required
-                  style={{ width: '100%', padding: '0.85rem 1rem', borderRadius: '0.5rem', background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.08)', color: '#F8FAFC', fontSize: '0.95rem', outline: 'none', resize: 'vertical' }}
+                  rows={4}
+                  style={{
+                    width: '100%',
+                    padding: '0.875rem 1rem',
+                    background: 'rgba(15, 23, 42, 0.6)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '0.5rem',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease',
+                    resize: 'vertical'
+                  }}
+                  onFocus={(e) => e.target.style.borderColor = '#7C3AED'}
+                  onBlur={(e) => e.target.style.borderColor = 'rgba(255, 255, 255, 0.1)'}
                 />
               </div>
 
               <button 
-                type="submit" 
-                className="btn-primary" 
-                style={{ width: '100%', padding: '0.9rem', justifyContent: 'center', marginTop: '0.5rem' }}
+                type="submit"
+                disabled={status === 'submitting' || status === 'success'}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  width: '100%',
+                  padding: '1rem',
+                  background: status === 'success' ? '#10B981' : '#7C3AED',
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '0.5rem',
+                  fontWeight: 600,
+                  fontSize: '1rem',
+                  cursor: (status === 'submitting' || status === 'success') ? 'default' : 'pointer',
+                  transition: 'all 0.2s ease',
+                  marginTop: '0.5rem',
+                  opacity: status === 'submitting' ? 0.7 : 1
+                }}
               >
-                <span>Send Message</span>
-                <Send size={16} />
+                {status === 'idle' && (
+                  <>
+                    Send Message <Send size={18} />
+                  </>
+                )}
+                {status === 'submitting' && 'Sending...'}
+                {status === 'success' && (
+                  <>
+                    Message Sent! <CheckCircle2 size={18} />
+                  </>
+                )}
               </button>
             </form>
           </div>
         </div>
       </div>
-      
-      <style>{`
-        @media (min-width: 960px) {
-          .contact-grid {
-            grid-template-columns: 1fr 1.1fr !important;
-          }
-        }
-      `}</style>
     </section>
   );
 };
