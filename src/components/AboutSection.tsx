@@ -56,11 +56,47 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Clean Education Card (SRMIST Only) */}
-          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <div className="glass-card" style={{ padding: '2rem', borderLeft: '4px solid #8B5CF6' }}>
+          {/* Right Column: Photo & Education Card */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            
+            {/* Minimalist Profile Photo */}
+            <div 
+              style={{
+                width: '100%',
+                maxWidth: '260px',
+                aspectRatio: '4/5',
+                overflow: 'hidden',
+                borderRadius: '0.75rem',
+                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#09090B',
+                margin: '0 auto'
+              }}
+            >
+              <img 
+                src="/profile.jpg" 
+                alt={personalInfo.name} 
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'top center',
+                  filter: 'grayscale(100%) contrast(1.1) brightness(0.9)',
+                  transition: 'all 0.5s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.filter = 'grayscale(0%) contrast(1.05) brightness(1)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.filter = 'grayscale(100%) contrast(1.1) brightness(0.9)';
+                }}
+              />
+            </div>
+
+            {/* Clean Education Card (SRMIST Only) */}
+            <div className="glass-card" style={{ padding: '2rem', borderLeft: '4px solid #7C3AED' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-                <GraduationCap size={26} style={{ color: '#8B5CF6' }} />
+                <GraduationCap size={26} style={{ color: '#7C3AED' }} />
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#F8FAFC' }}>
                   Education
                 </h3>

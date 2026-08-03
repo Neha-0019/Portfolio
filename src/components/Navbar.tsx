@@ -10,7 +10,7 @@ export const Navbar: React.FC = () => {
           <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#F8FAFC' }}>
             {personalInfo.name}
           </div>
-          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#22D3EE', letterSpacing: '0.02em' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#7C3AED', letterSpacing: '0.02em' }}>
             {personalInfo.role}
           </div>
         </a>

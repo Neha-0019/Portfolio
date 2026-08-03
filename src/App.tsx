@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { HeroMetrics } from './components/HeroMetrics';
 import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -44,7 +43,6 @@ export const App: React.FC = () => {
       {/* Main Content Sections */}
       <main>
         <HeroSection />
-        <HeroMetrics />
         <AboutSection />
         <ProjectsSection />
         <SkillsSection />
